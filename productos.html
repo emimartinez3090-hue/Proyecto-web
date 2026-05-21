@@ -1,0 +1,633 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>ECE-Encanto, Confianza y Estética</title>
+    <link rel="icon" href="img/Logo.png.ico" type="image/png" />
+
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;1,400&display=swap">
+    <link rel="stylesheet" href="estilos.css">
+</head>
+
+<body>
+
+<!-- ===== OVERLAY MENÚ ===== -->
+<div class="overlay" id="overlay" onclick="cerrarMenu()"></div>
+
+<!-- ===== NAVBAR ===== -->
+<nav>
+    <a href="#inicio" class="nav-logo">
+        <img src="img/Logo.png.ico" alt="ECE Logo">
+        <span>ECE Glamshop</span>
+    </a>
+    <div class="hamburger" id="hamburger" onclick="toggleMenu()">
+        <span></span>
+        <span></span>
+        <span></span>
+    </div>
+</nav>
+
+<!-- ===== MENÚ DESPLEGABLE ===== -->
+<div class="menu-desplegable" id="menuDesplegable">
+    <a href="index.html" onclick="cerrarMenu()">Inicio</a>
+    <a href="productos.html" onclick="cerrarMenu()">Productos</a>
+    <a href="nosotros.html" onclick="cerrarMenu()">Nosotros</a>
+    <a href="contactanos.html" onclick="cerrarMenu()">Contacto</a>
+</div>
+
+<!-- ===== MODAL DE PRODUCTO ===== -->
+<div id="modalOverlay">
+    <div class="modal-box">
+        <button class="modal-close" onclick="cerrarModal()">✕</button>
+        <img id="modalImg" src="" alt="">
+        <p id="modalMarca"></p>
+        <h2 id="modalNombre"></h2>
+        <p id="modalDesc"></p>
+        <p id="modalPrecio"></p>
+        <div class="modal-acciones">
+            <button class="btn-comprar-modal" onclick="alert('¡Redirigiendo a compra! 💕')">Comprar</button>
+            <button class="btn-icono-modal" id="btnFav" onclick="toggleFavorito()" title="Agregar a favoritos">🤍</button>
+        </div>
+    </div>
+</div>
+
+<!-- ===== CATEGORÍAS ===== -->
+<!-- Sección que muestra las categorías de productos disponibles, usada para filtrar la tienda -->
+<section id="categorias">
+    <h2>Explora de forma rápida</h2>
+    <div class="categorias">
+        <div class="categoria" data-filtro="maquillaje" onclick="filtrarCategoria('maquillaje')">
+            <img src="img/Paleta de sombras.png" alt="Maquillaje">
+            <h3>Maquillaje</h3>
+            <p>Descubre productos para realzar tu belleza</p>
+        </div>
+        <div class="categoria" data-filtro="skincare" onclick="filtrarCategoria('skincare')">
+            <img src="img/Crema hidratante.png" alt="Skincare">
+            <h3>Skincare</h3>
+            <p>Cuidado y nutrición para tu piel</p>
+        </div>
+        <div class="categoria" data-filtro="accesorios" onclick="filtrarCategoria('accesorios')">
+            <img src="img/Esponjas.png" alt="Accesorios">
+            <h3>Accesorios</h3>
+            <p>Herramientas esenciales para tu rutina</p>
+        </div>
+        <div class="categoria" data-filtro="todos" onclick="filtrarCategoria('todos')">
+            <img src="img/Logo.png.ico" alt="Ver Todo">
+            <h3>Ver Todo</h3>
+            <p>Explora toda nuestra colección</p>
+        </div>
+    </div>
+</section>
+
+<!-- ===== PRODUCTOS ===== -->
+<!-- Sección que muestra todas las tarjetas de producto disponibles en la tienda -->
+<section id="productos">
+    <h1 id="tituloProductos">Nuestros Productos</h1>
+    <div class="productos" id="productosList">
+
+        <div class="producto" data-categoria="maquillaje">
+            <button class="fav-card-btn" onclick="toggleFavDesdeCard(event, this, 'Labial Mate')">🤍</button>
+            <img src="img/Labial mate - copia.png">
+            <p class="marca">Marca: ECE-Encanto-Confianza-Estetica</p>
+            <h3>Labial Mate</h3>
+            <p class="descripcion">Labial de larga duración con acabado mate y textura suave que no reseca los labios.</p>
+            <p class="precio">$597</p>
+            <button class="btn">Comprar</button>
+        </div>
+
+        <div class="producto" data-categoria="maquillaje">
+            <button class="fav-card-btn" onclick="toggleFavDesdeCard(event, this, 'Spray Fijador')">🤍</button>
+            <img src="img/Spray Fijador.png">
+            <p class="marca">Marca: ECE-Encanto-Confianza-Estetica</p>
+            <h3>Spray Fijador</h3>
+            <p class="descripcion">El toque final para que tu maquillaje se mantenga intacto, radiante y fresco durante todo el día.</p>
+            <p class="precio">$700</p>
+            <button class="btn">Comprar</button>
+        </div>
+
+        <div class="producto" data-categoria="maquillaje">
+            <button class="fav-card-btn" onclick="toggleFavDesdeCard(event, this, 'Tinta de Labios')">🤍</button>
+            <img src="img/Tinta ECE.png">
+            <p class="marca">Marca: ECE-Encanto-Confianza-Estetica</p>
+            <h3>Tinta de Labios</h3>
+            <p class="descripcion">Color natural de larga duración que se funde con tus labios para un acabado fresco y sin peso.</p>
+            <p class="precio">$330</p>
+            <button class="btn">Comprar</button>
+        </div>
+
+        <div class="producto" data-categoria="maquillaje">
+            <button class="fav-card-btn" onclick="toggleFavDesdeCard(event, this, 'Sombras individuales')">🤍</button>
+            <img src="img/Sombras individuales.png">
+            <p class="marca">Marca: ECE-Encanto-Confianza-Estetica</p>
+            <h3>Sombras individuales</h3>
+            <p class="descripcion">Pigmentos intensos y sedosos disponibles en tus tonos favoritos para crear looks únicos.</p>
+            <p class="precio">$420</p>
+            <button class="btn">Comprar</button>
+        </div>
+
+        <div class="producto" data-categoria="maquillaje">
+            <button class="fav-card-btn" onclick="toggleFavDesdeCard(event, this, 'Polvo Compacto')">🤍</button>
+            <img src="img/Polvo.png">
+            <p class="marca">Marca: ECE-Encanto-Confianza-Estetica</p>
+            <h3>Polvo Compacto</h3>
+            <p class="descripcion">Sella tu maquillaje y controla el brillo con una textura fina que no marca líneas de expresión.</p>
+            <p class="precio">$600</p>
+            <button class="btn">Comprar</button>
+        </div>
+
+        <div class="producto" data-categoria="maquillaje">
+            <button class="fav-card-btn" onclick="toggleFavDesdeCard(event, this, 'Rubor Liquido')">🤍</button>
+            <img src="img/Rubor liquido.png">
+            <p class="marca">Marca: ECE-Encanto-Confianza-Estetica</p>
+            <h3>Rubor Líquido</h3>
+            <p class="descripcion">Textura ligera que se difumina fácilmente, dejando un brillo natural y jugoso en el rostro.</p>
+            <p class="precio">$420</p>
+            <button class="btn">Comprar</button>
+        </div>
+
+        <div class="producto" data-categoria="maquillaje">
+            <button class="fav-card-btn" onclick="toggleFavDesdeCard(event, this, 'Paleta de sombra')">🤍</button>
+            <img src="img/Paleta de sombras.png">
+            <p class="marca">Marca: ECE-Encanto-Confianza-Estetica</p>
+            <h3>Paleta de sombra</h3>
+            <p class="descripcion">La combinación perfecta de tonos mate y brillantes para transformar tu look de día a noche.</p>
+            <p class="precio">$660</p>
+            <button class="btn">Comprar</button>
+        </div>
+
+        <div class="producto" data-categoria="maquillaje">
+            <button class="fav-card-btn" onclick="toggleFavDesdeCard(event, this, 'Rubor en polvo')">🤍</button>
+            <img src="img/Rubor en polvo.png">
+            <p class="marca">Marca: ECE-Encanto-Confianza-Estetica</p>
+            <h3>Rubor en polvo</h3>
+            <p class="descripcion">Aporta un toque de color aterciopelado a tus mejillas para un aspecto saludable y juvenil.</p>
+            <p class="precio">$400</p>
+            <button class="btn">Comprar</button>
+        </div>
+
+        <div class="producto" data-categoria="maquillaje">
+            <button class="fav-card-btn" onclick="toggleFavDesdeCard(event, this, 'Labial Liquido')">🤍</button>
+            <img src="img/Labial Liquido.png">
+            <h3>Labial Líquido</h3>
+            <p class="descripcion">Aplicación suave y secado rápido para un color vibrante que no se transfiere.</p>
+            <p class="precio">$350</p>
+            <button class="btn">Comprar</button>
+        </div>
+
+        <div class="producto" data-categoria="maquillaje">
+            <button class="fav-card-btn" onclick="toggleFavDesdeCard(event, this, 'Rubor en barra')">🤍</button>
+            <img src="img/rubor en pasta.jpg">
+            <p class="marca">Marca: ECE-Encanto-Confianza-Estetica</p>
+            <h3>Rubor en barra</h3>
+            <p class="descripcion">Alta pigmentación y fijación para un acabado cremoso que dura horas.</p>
+            <p class="precio">$419</p>
+            <button class="btn">Comprar</button>
+        </div>
+
+        <div class="producto" data-categoria="maquillaje">
+            <button class="fav-card-btn" onclick="toggleFavDesdeCard(event, this, 'Lapiz de cejas')">🤍</button>
+            <img src="img/Lapiz de cejas.png">
+            <p class="marca">Marca: ECE-Encanto-Confianza-Estetica</p>
+            <h3>Lápiz de cejas</h3>
+            <p class="descripcion">Define y rellena con trazos naturales para unas cejas perfectamente enmarcadas.</p>
+            <p class="precio">$1,247</p>
+            <button class="btn">Comprar</button>
+        </div>
+
+        <div class="producto" data-categoria="skincare">
+            <button class="fav-card-btn" onclick="toggleFavDesdeCard(event, this, 'Primers')">🤍</button>
+            <img src="img/Primers.png">
+            <p class="marca">Marca: ECE-Encanto-Confianza-Estetica</p>
+            <h3>Primers</h3>
+            <p class="descripcion">Prepara y suaviza tu piel, minimizando poros para que el maquillaje luzca perfecto por más tiempo.</p>
+            <p class="precio">$700</p>
+            <button class="btn">Comprar</button>
+        </div>
+
+        <div class="producto" data-categoria="maquillaje">
+            <button class="fav-card-btn" onclick="toggleFavDesdeCard(event, this, 'Iluminador')">🤍</button>
+            <img src="img/Iluminador.png">
+            <p class="marca">Marca: ECE-Encanto-Confianza-Estetica</p>
+            <h3>Iluminador</h3>
+            <p class="descripcion">Captura la luz en los puntos altos de tu rostro para un resplandor mágico y sofisticado.</p>
+            <p class="precio">$600</p>
+            <button class="btn">Comprar</button>
+        </div>
+
+        <div class="producto" data-categoria="maquillaje">
+            <button class="fav-card-btn" onclick="toggleFavDesdeCard(event, this, 'Gloss')">🤍</button>
+            <img src="img/Gloss.png">
+            <p class="marca">Marca: ECE-Encanto-Confianza-Estetica</p>
+            <h3>Gloss</h3>
+            <p class="descripcion">Brillo espejo irresistible que aporta hidratación y un efecto de mayor volumen a tus labios.</p>
+            <p class="precio">$357</p>
+            <button class="btn">Comprar</button>
+        </div>
+
+        <div class="producto" data-categoria="maquillaje">
+            <button class="fav-card-btn" onclick="toggleFavDesdeCard(event, this, 'Gel fijador de cejas')">🤍</button>
+            <img src="img/Gel fijador de cejas.png">
+            <p class="marca">Marca: ECE-Encanto-Confianza-Estetica</p>
+            <h3>Gel fijador de cejas</h3>
+            <p class="descripcion">Mantiene cada vello en su lugar durante todo el día con un acabado invisible y natural.</p>
+            <p class="precio">$500</p>
+            <button class="btn">Comprar</button>
+        </div>
+
+        <div class="producto" data-categoria="accesorios">
+            <button class="fav-card-btn" onclick="toggleFavDesdeCard(event, this, 'Esponjas')">🤍</button>
+            <img src="img/Esponjas.png">
+            <p class="marca">Marca: ECE-Encanto-Confianza-Estetica</p>
+            <h3>Esponjas</h3>
+            <p class="descripcion">Herramienta esencial para una aplicación uniforme y un acabado de piel de porcelana.</p>
+            <p class="precio">$350</p>
+            <button class="btn">Comprar</button>
+        </div>
+
+        <div class="producto" data-categoria="skincare">
+            <button class="fav-card-btn" onclick="toggleFavDesdeCard(event, this, 'Crema hidratante')">🤍</button>
+            <img src="img/Crema hidratante.png">
+            <p class="marca">Marca: ECE-Encanto-Confianza-Estetica</p>
+            <h3>Crema hidratante</h3>
+            <p class="descripcion">Hidrata muy bien tu piel a todas horas.</p>
+            <p class="precio">$500</p>
+            <button class="btn">Comprar</button>
+        </div>
+
+        <div class="producto" data-categoria="maquillaje">
+            <button class="fav-card-btn" onclick="toggleFavDesdeCard(event, this, 'Contorno')">🤍</button>
+            <img src="img/Contorno.png">
+            <p class="marca">Marca: ECE-Encanto-Confianza-Estetica</p>
+            <h3>Contorno</h3>
+            <p class="descripcion">Esculpe y define tus facciones creando sombras naturales para un rostro más estilizado.</p>
+            <p class="precio">$1,138</p>
+            <button class="btn">Comprar</button>
+        </div>
+
+        <div class="producto" data-categoria="maquillaje">
+            <button class="fav-card-btn" onclick="toggleFavDesdeCard(event, this, 'Corrector')">🤍</button>
+            <img src="img/Corrector.png">
+            <p class="marca">Marca: ECE-Encanto-Confianza-Estetica</p>
+            <h3>Corrector</h3>
+            <p class="descripcion">Camufla imperfecciones y ojeras con una cobertura natural que ilumina tu mirada.</p>
+            <p class="precio">$480</p>
+            <button class="btn">Comprar</button>
+        </div>
+
+        <div class="producto" data-categoria="accesorios">
+            <button class="fav-card-btn" onclick="toggleFavDesdeCard(event, this, 'Brocha para base')">🤍</button>
+            <img src="img/Brocha para base.png">
+            <p class="marca">Marca: ECE-Encanto-Confianza-Estetica</p>
+            <h3>Brocha para base</h3>
+            <p class="descripcion">Diseñada para aplicar bases líquidas o en crema sin dejar marcas, logrando una piel perfecta.</p>
+            <p class="precio">$590</p>
+            <button class="btn">Comprar</button>
+        </div>
+
+        <div class="producto" data-categoria="maquillaje">
+            <button class="fav-card-btn" onclick="toggleFavDesdeCard(event, this, 'Delineadores de labios')">🤍</button>
+            <img src="img/Delineadores de labios.png">
+            <p class="marca">Marca: ECE-Encanto-Confianza-Estetica</p>
+            <h3>Delineadores de labios</h3>
+            <p class="descripcion">Define el contorno de tu sonrisa y evita que el labial se corra, aportando volumen.</p>
+            <p class="precio">$870</p>
+            <button class="btn">Comprar</button>
+        </div>
+
+        <div class="producto" data-categoria="accesorios">
+            <button class="fav-card-btn" onclick="toggleFavDesdeCard(event, this, 'Brocha de sombras')">🤍</button>
+            <img src="img/Brocha de sombra tienda.jpg">
+            <p class="marca">Marca: ECE-Encanto-Confianza-Estetica</p>
+            <h3>Brocha de sombras</h3>
+            <p class="descripcion">Cerdas ultra suaves diseñadas para difuminar y aplicar color con precisión profesional.</p>
+            <p class="precio">$295</p>
+            <button class="btn">Comprar</button>
+        </div>
+
+        <div class="producto" data-categoria="maquillaje">
+            <button class="fav-card-btn" onclick="toggleFavDesdeCard(event, this, 'Base íquida')">🤍</button>
+            <img src="img/Base Liquida.png">
+            <p class="marca">Marca: ECE-Encanto-Confianza-Estetica</p>
+            <h3>Base Líquida</h3>
+            <p class="descripcion">Cobertura ajustable que unifica el tono de tu piel dejando un acabado natural y ligero.</p>
+            <p class="precio">$810</p>
+            <button class="btn">Comprar</button>
+        </div>
+
+        <div class="producto" data-categoria="skincare">
+            <button class="fav-card-btn" onclick="toggleFavDesdeCard(event, this, 'Balsamo hidratante')">🤍</button>
+            <img src="img/Balsamo hidratante.jpeg">
+            <p class="marca">Marca: ECE-Encanto-Confianza-Estetica</p>
+            <h3>Balsamo hidratante</h3>
+            <p class="descripcion">Cuidado intensivo que repara y protege tus labios, manteniéndolos siempre suaves.</p>
+            <p class="precio">$495</p>
+            <button class="btn">Comprar</button>
+        </div>
+
+        <div class="producto" data-categoria="accesorios">
+            <button class="fav-card-btn" onclick="toggleFavDesdeCard(event, this, 'Cepillo de cejas')">🤍</button>
+            <img src="img/Cepillo de cejas.png">
+            <p class="marca">Marca: ECE-Encanto-Confianza-Estetica</p>
+            <h3>Cepillo de cejas</h3>
+            <p class="descripcion">Peina y difumina el color para un acabado pulido y profesional en tus cejas.</p>
+            <p class="precio">$220</p>
+            <button class="btn">Comprar</button>
+        </div>
+
+        <div class="producto" data-categoria="maquillaje">
+            <button class="fav-card-btn" onclick="toggleFavDesdeCard(event, this, 'Delineadores Liquidos')">🤍</button>
+            <img src="img/Delineadores Liquidos.png">
+            <p class="marca">Marca: ECE-Encanto-Confianza-Estetica</p>
+            <h3>Delineadores Líquidos</h3>
+            <p class="descripcion">Trazo preciso y negro intenso para un "cat eye" perfecto y definido.</p>
+            <p class="precio">$300</p>
+            <button class="btn">Comprar</button>
+        </div>
+
+        <div class="producto" data-categoria="skincare">
+            <button class="fav-card-btn" onclick="toggleFavDesdeCard(event, this, 'Desmaquillante')">🤍</button>
+            <img src="img/Desmaquillante.png">
+            <p class="marca">Marca: ECE-Encanto-Confianza-Estetica</p>
+            <h3>Desmaquillante</h3>
+            <p class="descripcion">Fórmula suave que elimina hasta el maquillaje a prueba de agua mientras cuida tu piel.</p>
+            <p class="precio">$505</p>
+            <button class="btn">Comprar</button>
+        </div>
+
+        <div class="producto" data-categoria="accesorios">
+            <button class="fav-card-btn" onclick="toggleFavDesdeCard(event, this, 'Rizador de pestañas')">🤍</button>
+            <img src="img/Rizador de pestañas.png">
+            <p class="marca">Marca: ECE-Encanto-Confianza-Estetica</p>
+            <h3>Rizador de pestañas</h3>
+            <p class="descripcion">Diseño ergonómico que eleva tus pestañas al máximo sin maltratarlas, abriendo tu mirada.</p>
+            <p class="precio">$360</p>
+            <button class="btn">Comprar</button>
+        </div>
+
+        <div class="producto" data-categoria="skincare">
+            <button class="fav-card-btn" onclick="toggleFavDesdeCard(event, this, 'Serum de vitamina C')">🤍</button>
+            <img src="img/Serum de vitamina C.jpeg">
+            <p class="marca">Marca: ECE-Encanto-Confianza-Estetica</p>
+            <h3>Serum de vitamina C</h3>
+            <p class="descripcion">Poderoso antioxidante que ilumina el tono de la piel y combate los signos del cansancio.</p>
+            <p class="precio">$480</p>
+            <button class="btn">Comprar</button>
+        </div>
+
+        <div class="producto" data-categoria="skincare">
+            <button class="fav-card-btn" onclick="toggleFavDesdeCard(event, this, 'Tónico Facial')">🤍</button>
+            <img src="img/Tonico facial.png">
+            <p class="marca">Marca: ECE-Encanto-Confianza-Estetica</p>
+            <h3>Tónico Facial</h3>
+            <p class="descripcion">Equilibra el pH de tu piel y cierra los poros después de la limpieza.</p>
+            <p class="precio">$460</p>
+            <button class="btn">Comprar</button>
+        </div>
+
+        <div class="producto" data-categoria="skincare">
+            <button class="fav-card-btn" onclick="toggleFavDesdeCard(event, this, 'Serum de Ácido Hialurónico')">🤍</button>
+            <img src="img/Serum de acido hialuronico.jpeg">
+            <p class="marca">Marca: ECE-Encanto-Confianza-Estetica</p>
+            <h3>Serum de Ácido Hialurónico</h3>
+            <p class="descripcion">Hidratación profunda que rellena líneas de expresión y mantiene la piel firme.</p>
+            <p class="precio">$720</p>
+            <button class="btn">Comprar</button>
+        </div>
+
+        <div class="producto" data-categoria="accesorios">
+            <button class="fav-card-btn" onclick="toggleFavDesdeCard(event, this, 'Venda para maquillaje')">🤍</button>
+            <img src="img/Venda para Maquillaje.jpg">
+            <p class="marca">Marca: ECE-Encanto-Confianza-Estetica</p>
+            <h3>Venda para maquillaje</h3>
+            <p class="descripcion">Accesorio cómodo y "aesthetic" para mantener tu cabello en su lugar mientras cuidas tu piel.</p>
+            <p class="precio">$360</p>
+            <button class="btn">Comprar</button>
+        </div>
+
+        <div class="producto" data-categoria="skincare">
+            <button class="fav-card-btn" onclick="toggleFavDesdeCard(event, this, 'Rodillo de jade')">🤍</button>
+            <img src="img/Rolito de Mascarilla.jpg">
+            <p class="marca">Marca: ECE-Encanto-Confianza-Estetica</p>
+            <h3>Rodillo de jade</h3>
+            <p class="descripcion">Masaje facial que estimula la circulación y ayuda a que tus productos se absorban mejor.</p>
+            <p class="precio">$480</p>
+            <button class="btn">Comprar</button>
+        </div>
+
+        <div class="producto" data-categoria="skincare">
+            <button class="fav-card-btn" onclick="toggleFavDesdeCard(event, this, 'Protector solar Facial')">🤍</button>
+            <img src="img/Protector Solar Facial.jpg">
+            <p class="marca">Marca: ECE-Encanto-Confianza-Estetica</p>
+            <h3>Protector solar Facial</h3>
+            <p class="descripcion">Tu escudo diario contra los rayos UV; textura ligera que no deja rastro blanco.</p>
+            <p class="precio">$750</p>
+            <button class="btn">Comprar</button>
+        </div>
+
+        <div class="producto" data-categoria="skincare">
+            <button class="fav-card-btn" onclick="toggleFavDesdeCard(event, this, 'Mascarilla Facial')">🤍</button>
+            <img src="img/Mascarilla Facial.jpg">
+            <p class="marca">Marca: ECE-Encanto-Confianza-Estetica</p>
+            <h3>Mascarilla Facial</h3>
+            <p class="descripcion">Un momento de spa en casa para nutrir profundamente y revitalizar tu piel.</p>
+            <p class="precio">$150</p>
+            <button class="btn">Comprar</button>
+        </div>
+
+        <div class="producto" data-categoria="skincare">
+            <button class="fav-card-btn" onclick="toggleFavDesdeCard(event, this, 'Mascarilla de labios')">🤍</button>
+            <img src="img/Mascarilla de Labios.jpg">
+            <p class="marca">Marca: ECE-Encanto-Confianza-Estetica</p>
+            <h3>Mascarilla de labios</h3>
+            <p class="descripcion">Tratamiento nocturno para despertar con labios ultra hidratados y renovados.</p>
+            <p class="precio">$465</p>
+            <button class="btn">Comprar</button>
+        </div>
+
+        <div class="producto" data-categoria="skincare">
+            <button class="fav-card-btn" onclick="toggleFavDesdeCard(event, this, 'Exfoliante Facial')">🤍</button>
+            <img src="img/Exfoliante Facial.jpg">
+            <p class="marca">Marca: ECE-Encanto-Confianza-Estetica</p>
+            <h3>Exfoliante Facial</h3>
+            <p class="descripcion">Remueve células muertas para revelar una piel más suave, luminosa y renovada.</p>
+            <p class="precio">$1,200</p>
+            <button class="btn">Comprar</button>
+        </div>
+
+        <div class="producto" data-categoria="skincare">
+            <button class="fav-card-btn" onclick="toggleFavDesdeCard(event, this, 'Gel Limpiador Facial')">🤍</button>
+            <img src="img/Gel Limpiador Facial.jpg">
+            <p class="marca">Marca: ECE-Encanto-Confianza-Estetica</p>
+            <h3>Gel Limpiador Facial</h3>
+            <p class="descripcion">Limpieza profunda que elimina impurezas sin resecar, dejando tu piel fresca y equilibrada.</p>
+            <p class="precio">$660</p>
+            <button class="btn">Comprar</button>
+        </div>
+
+        <div class="producto" data-categoria="skincare">
+            <button class="fav-card-btn" onclick="toggleFavDesdeCard(event, this, 'Crema Hidratante de Día')">🤍</button>
+            <img src="img/Crema Hidratante de Día.jpg">
+            <p class="marca">Marca: ECE-Encanto-Confianza-Estetica</p>
+            <h3>Crema Hidratante de Día</h3>
+            <p class="descripcion">Textura ligera que protege e hidrata tu piel bajo el maquillaje durante todo el día.</p>
+            <p class="precio">$890</p>
+            <button class="btn">Comprar</button>
+        </div>
+
+        <div class="producto" data-categoria="skincare">
+            <button class="fav-card-btn" onclick="toggleFavDesdeCard(event, this, 'Crema de Noche Reparadora')">🤍</button>
+            <img src="img/Crema de Noche Reparadora.jpg">
+            <p class="marca">Marca: ECE-Encanto-Confianza-Estetica</p>
+            <h3>Crema de Noche Reparadora</h3>
+            <p class="descripcion">Nutrición intensiva que trabaja mientras duermes para una piel radiante al despertar.</p>
+            <p class="precio">$1,138</p>
+            <button class="btn">Comprar</button>
+        </div>
+
+        <div class="producto" data-categoria="skincare">
+            <button class="fav-card-btn" onclick="toggleFavDesdeCard(event, this, 'Contorno de Ojos')">🤍</button>
+            <img src="img/Contorno de Ojos.jpg">
+            <p class="marca">Marca: ECE-Encanto-Confianza-Estetica</p>
+            <h3>Contorno de Ojos</h3>
+            <p class="descripcion">Cuidado delicado para hidratar la zona, reducir bolsas y suavizar líneas de expresión.</p>
+            <p class="precio">$360</p>
+            <button class="btn">Comprar</button>
+        </div>
+
+        <div class="producto" data-categoria="skincare">
+            <button class="fav-card-btn" onclick="toggleFavDesdeCard(event, this, 'Bruma Facial Refrescante')">🤍</button>
+            <img src="img/Bruma Facial Refrescante.jpg">
+            <p class="marca">Marca: ECE-Encanto-Confianza-Estetica</p>
+            <h3>Bruma Facial Refrescante</h3>
+            <p class="descripcion">Hidratación instantánea para llevar contigo y refrescar tu rostro en cualquier momento.</p>
+            <p class="precio">$1,680</p>
+            <button class="btn">Comprar</button>
+        </div>
+
+        <div class="producto" data-categoria="skincare">
+            <button class="fav-card-btn" onclick="toggleFavDesdeCard(event, this, 'Agua Micelar')">🤍</button>
+            <img src="img/Agua Micelar.jpg">
+            <p class="marca">Marca: ECE-Encanto-Confianza-Estetica</p>
+            <h3>Agua Micelar</h3>
+            <p class="descripcion">Elimina el maquillaje y la suciedad en un solo paso, refrescando y calmando tu rostro.</p>
+            <p class="precio">$510</p>
+            <button class="btn">Comprar</button>
+        </div>
+
+        <div class="producto" data-categoria="skincare">
+            <button class="fav-card-btn" onclick="toggleFavDesdeCard(event, this, 'Aceite Limpiador')">🤍</button>
+            <img src="img/Aceite Limpiador.jpg">
+            <p class="marca">Marca: ECE-Encanto-Confianza-Estetica</p>
+            <h3>Aceite Limpiador</h3>
+            <p class="descripcion">Ideal para la doble limpieza; disuelve el maquillaje pesado y el protector solar suavemente.</p>
+            <p class="precio">$1,000</p>
+            <button class="btn">Comprar</button>
+        </div>
+
+        <div class="producto" data-categoria="accesorios">
+            <button class="fav-card-btn" onclick="toggleFavDesdeCard(event, this, 'Toallitas y pads reutilizables')">🤍</button>
+            <img src="img/Toallitas y pads reutilizables.png">
+            <p class="marca">Marca: ECE-Encanto-Confianza-Estetica</p>
+            <h3>Toallitas y pads reutilizables</h3>
+            <p class="descripcion">Limpieza facial ecológica y ultra suave, ideal para pieles delicadas.</p>
+            <p class="precio">$500</p>
+            <button class="btn">Comprar</button>
+        </div>
+
+        <div class="producto" data-categoria="accesorios">
+            <button class="fav-card-btn" onclick="toggleFavDesdeCard(event, this, 'Pestañas de grupitos')">🤍</button>
+            <img src="img/Pestaña de grupitos.png">
+            <p class="marca">Marca: ECE-Encanto-Confianza-Estetica</p>
+            <h3>Pestañas de grupitos</h3>
+            <p class="descripcion">Extensiones individuales para un acabado profesional y totalmente personalizado.</p>
+            <p class="precio">$520</p>
+            <button class="btn">Comprar</button>
+        </div>
+
+        <div class="producto" data-categoria="accesorios">
+            <button class="fav-card-btn" onclick="toggleFavDesdeCard(event, this, 'Pegamento de pestañas postizas')">🤍</button>
+            <img src="img/pegamento de pestañas postizas.png">
+            <p class="marca">Marca: ECE-Encanto-Confianza-Estetica</p>
+            <h3>Pegamento de pestañas postizas</h3>
+            <p class="descripcion">Fijación extra fuerte y transparente que cuida tus ojos durante todo el día.</p>
+            <p class="precio">$780</p>
+            <button class="btn">Comprar</button>
+        </div>
+
+        <div class="producto" data-categoria="accesorios">
+            <button class="fav-card-btn" onclick="toggleFavDesdeCard(event, this, 'Organizador de maquillaje')">🤍</button>
+            <img src="img/Organizador de maquillaje.png">
+            <p class="marca">Marca: ECE-Encanto-Confianza-Estetica</p>
+            <h3>Organizador de maquillaje</h3>
+            <p class="descripcion">El toque de orden y lujo que tu tocador necesita para lucir impecable.</p>
+            <p class="precio">$950</p>
+            <button class="btn">Comprar</button>
+        </div>
+
+        <div class="producto" data-categoria="accesorios">
+            <button class="fav-card-btn" onclick="toggleFavDesdeCard(event, this, 'Cosmetiqueras')">🤍</button>
+            <img src="img/Neceseres y cosmetiqueras.png">
+            <p class="marca">Marca: ECE-Encanto-Confianza-Estetica</p>
+            <h3>Cosmetiqueras</h3>
+            <p class="descripcion">Diseño premium para proteger y llevar tus productos favoritos a todas partes.</p>
+            <p class="precio">$450</p>
+            <button class="btn">Comprar</button>
+        </div>
+
+        <div class="producto" data-categoria="maquillaje">
+            <button class="fav-card-btn" onclick="toggleFavDesdeCard(event, this, 'Labial satinado')">🤍</button>
+            <img src="img/Labial satinado.png">
+            <p class="marca">Marca: ECE-Encanto-Confianza-Estetica</p>
+            <h3>Labial satinado</h3>
+            <p class="descripcion">Color intenso con un acabado sedoso que aporta elegancia y luz a tu sonrisa.</p>
+            <p class="precio">$1,318</p>
+            <button class="btn">Comprar</button>
+        </div>
+
+        <div class="producto" data-categoria="accesorios">
+            <button class="fav-card-btn" onclick="toggleFavDesdeCard(event, this, 'Espejo con luz')">🤍</button>
+            <img src="img/Espejito con luz.png">
+            <p class="marca">Marca: ECE-Encanto-Confianza-Estetica</p>
+            <h3>Espejo con luz</h3>
+            <p class="descripcion">Iluminación LED profesional para que no se te escape ningún detalle de tu maquillaje.</p>
+            <p class="precio">$1,795</p>
+            <button class="btn">Comprar</button>
+        </div>
+
+        <div class="producto" data-categoria="accesorios">
+            <button class="fav-card-btn" onclick="toggleFavDesdeCard(event, this, 'Diadema')">🤍</button>
+            <img src="img/Diadema.png">
+            <p class="marca">Marca: ECE-Encanto-Confianza-Estetica</p>
+            <h3>Diadema</h3>
+            <p class="descripcion">Mantén tu cabello despejado con estilo mientras realizas tu rutina de belleza.</p>
+            <p class="precio">$510</p>
+            <button class="btn">Comprar</button>
+        </div>
+
+        <div class="producto" data-categoria="accesorios">
+            <button class="fav-card-btn" onclick="toggleFavDesdeCard(event, this, 'Pestañas postizas')">🤍</button>
+            <img src="img/Pestañas postizas.png">
+            <p class="marca">Marca: ECE-Encanto-Confianza-Estetica</p>
+            <h3>Pestañas postizas</h3>
+            <p class="descripcion">Mirada de impacto con volumen natural y banda flexible para máxima comodidad.</p>
+            <p class="precio">$540</p>
+            <button class="btn">Comprar</button>
+        </div>
+
+    </div>
+</section>
+
+
+
+<!-- ===== FOOTER ===== -->
+<footer>
+    <p>&copy; 2026 Tienda de Cosméticos</p>
+</footer>
+
+
+<!-- ===== SCRIPTS ===== -->
+<script src="scripts (1).js"></script>
+
+
+</body>
+</html>

@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>ECE-Encanto, Confianza y Estética</title>
+    <link rel="icon" href="img/Logo.png.ico" type="image/png" />
+
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;1,400&display=swap">
+    <link rel="stylesheet" href="estilos.css">
+</head>
+
+<body>
+
+<!-- ===== OVERLAY MENÚ ===== -->
+<div class="overlay" id="overlay" onclick="cerrarMenu()"></div>
+
+<!-- ===== NAVBAR ===== -->
+<nav>
+    <a href="#inicio" class="nav-logo">
+        <img src="img/Logo.png.ico" alt="ECE Logo">
+        <span>ECE Glamshop</span>
+    </a>
+    <div class="hamburger" id="hamburger" onclick="toggleMenu()">
+        <span></span>
+        <span></span>
+        <span></span>
+    </div>
+</nav>
+
+<!-- ===== MENÚ DESPLEGABLE ===== -->
+<div class="menu-desplegable" id="menuDesplegable">
+    <a href="index.html" onclick="cerrarMenu()">Inicio</a>
+    <a href="productos.html" onclick="cerrarMenu()">Productos</a>
+    <a href="nosotros.html" onclick="cerrarMenu()">Nosotros</a>
+    <a href="contactanos.html" onclick="cerrarMenu()">Contacto</a>
+</div>
+
+<!-- ===== PORTADA / HERO ===== -->
+<section id="inicio" style="
+    padding: 200px 80px;
+    position: relative;
+    overflow: hidden;
+    background: linear-gradient(to right, #ffe4ec, #fff0f5);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+">
+    <div style="position:absolute;inset:0;background-image:url('img/Tienda santiago.png');background-size:cover;background-position:center;opacity:11.18;"></div>
+    <div style="position:absolute;inset:0;background:linear-gradient(to right,rgba(255,228,236,0.632),rgba(255,240,245,0.591));"></div>
+    <div style="position:relative;z-index:1;text-align:center;">
+        <div style="display:inline-block;background:linear-gradient(135deg, #ff1493, #ff69b4);color:white;padding:12px 28px;border-radius:30px;margin-bottom:25px;font-size:18px;font-weight:700;box-shadow:0 8px 25px rgba(255,20,147,0.5);letter-spacing:1px;border:2px solid rgba(255,255,255,0.3);">
+            💎 Belleza Caribeña 💎
+        </div>
+        <h1 style="font-size:44px;margin:20px 0 30px 0;">✨ 𝑬𝒏𝒄𝒂𝒏𝒕𝒐 • 𝑪𝒐𝒏𝒇𝒊𝒂𝒏𝒛𝒂 • 𝑬𝒔𝒕𝒆𝒕𝒊𝒄𝒂 🌷</h1>
+        <p style="font-size:18px;margin-bottom:30px;color:#000000;">Descubre una colección exclusiva de belleza pensada para ti. Productos premium que realzan tu estilo caribeño con elegancia y confianza.</p>
+        <button style="
+            background:linear-gradient(135deg, #ff6b9d, #ff1493);
+            color:white;
+            border:none;
+            padding:14px 40px;
+            font-size:16px;
+            font-weight:600;
+            border-radius:50px;
+            cursor:pointer;
+            box-shadow:0 6px 20px rgba(255,20,147,0.4);
+            transition:all 0.3s ease;
+            text-decoration:none;
+            display:inline-block;
+        "
+        onmouseover="this.style.transform='translateY(-3px)';this.style.boxShadow='0 10px 30px rgba(255,20,147,0.6)';"
+        onmouseout="this.style.transform='translateY(0)';this.style.boxShadow='0 6px 20px rgba(255,20,147,0.4)';"
+        onclick="window.location.href='productos.html#categorias'">
+            ✨ Explorar Categorías
+        </button>
+    </div>
+</section>
+
+
+<!-- ===== FOOTER ===== -->
+<footer>
+    <p>&copy; 2026 Tienda de Cosméticos</p>
+</footer>
+
+<!-- ===== SCRIPTS ===== -->
+<script src="scripts (1).js"></script>
+<script>alert("Esta página está hecha con fines estudiantiles 2025-2026");</script>
+
+</body>
+</html>

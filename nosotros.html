@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>ECE-Encanto, Confianza y Estética</title>
+    <link rel="icon" href="img/Logo.png.ico" type="image/png" />
+
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;1,400&display=swap">
+    <link rel="stylesheet" href="estilos.css">
+</head>
+
+<body>
+
+<!-- ===== OVERLAY MENÚ ===== -->
+<div class="overlay" id="overlay" onclick="cerrarMenu()"></div>
+
+<!-- ===== NAVBAR ===== -->
+<nav>
+    <a href="#inicio" class="nav-logo">
+        <img src="img/Logo.png.ico" alt="ECE Logo">
+        <span>ECE Glamshop</span>
+    </a>
+    <div class="hamburger" id="hamburger" onclick="toggleMenu()">
+        <span></span>
+        <span></span>
+        <span></span>
+    </div>
+</nav>
+
+<!-- ===== MENÚ DESPLEGABLE ===== -->
+<div class="menu-desplegable" id="menuDesplegable">
+    <a href="index.html" onclick="cerrarMenu()">Inicio</a>
+    <a href="productos.html" onclick="cerrarMenu()">Productos</a>
+    <a href="nosotros.html" onclick="cerrarMenu()">Nosotros</a>
+    <a href="contactanos.html" onclick="cerrarMenu()">Contacto</a>
+</div>
+
+
+<!-- ===== NOSOTROS ===== -->
+<section id="nosotros">
+    <div class="nosotros-hero"></div>-
+    <div class="ece-section">
+        <h1 class="ece-title">Belleza que<br>nace en <em>equipo</em></h1>
+        <div class="ece-layout">
+
+            <!-- Columna izquierda: texto + iniciales + VIDEO -->
+            <div class="ece-text">
+                <p>El nombre <strong>ECE</strong> nace de la unión de tres mujeres que dieron vida a este proyecto: <em>Emily, Camil y Esthersy</em>. Cada inicial representa creatividad, visión y pasión por el mundo del maquillaje.</p>
+                <p>Somos una tienda comprometida con la alta calidad, donde cada producto refleja encanto, confianza y estética.</p>
+                <div class="ece-divider"></div>
+                <div class="ece-initials">
+                    <div class="initial-pill">
+                        <span class="initial-letter">E</span>
+                        <span class="initial-name">Emily</span>
+                    </div>
+                    <div class="initial-pill">
+                        <span class="initial-letter">C</span>
+                        <span class="initial-name">Camil</span>
+                    </div>
+                    <div class="initial-pill">
+                        <span class="initial-letter">E</span>
+                        <span class="initial-name">Esthersy</span>
+                    </div>
+                </div>
+
+                <!-- Video debajo de las iniciales -->
+                <div class="ece-video-wrap">
+                    <span class="ece-video-label">✨ Nuestro equipo</span>
+                    <video src="img/Video.mp4" autoplay muted loop playsinline controls></video>
+                </div>
+            </div>
+
+            <!-- Columna derecha: slider -->
+            <div class="ece-image-col">
+                <div class="ece-image-frame" style="position:relative;">
+                    <div class="ece-slider" id="eceSlider">
+                        <div class="ece-slider-track" id="eceSliderTrack">
+                            <div class="ece-slide">
+                                <img src="img/Chicas (2).png" alt="Emily, Camil y Esthersy - Fundadoras de ECE">
+                            </div>
+                            <div class="ece-slide">
+                                <img src="img/Chicas producto.png" alt="Emily, Camil y Esthersy - Fundadoras de ECE">
+                            </div>
+                            <div class="ece-slide">
+                                <img src="img/Chicas (2).png" alt="Emily, Camil y Esthersy - Fundadoras de ECE">
+                            </div>
+                        </div>
+                        <button class="slider-btn prev" onclick="cambiarSlide(-1)">&#8249;</button>
+                        <button class="slider-btn next" onclick="cambiarSlide(1)">&#8250;</button>
+                        <div class="slider-dots" id="sliderDots"></div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+
+<!-- ===== FOOTER ===== -->
+<footer>
+    <p>&copy; 2026 Tienda de Cosméticos</p>
+</footer>
+
+<!-- ===== SCRIPTS ===== -->
+<script src="scripts (1).js"></script>
+
+</body>
+</html>
